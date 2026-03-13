@@ -1,0 +1,22 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Spotlight / Finder
+.Spotlight-V100
+.Trashes
+
+# VS Code / Cursor
+.vscode/
+.cursor/
+
+# Node / tooling (in case added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+

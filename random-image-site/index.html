@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Roulette</title>
+
+    <!-- Fonts (required) -->
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400&f[]=khand@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- 1) HEADER -->
+      <header class="header">
+        <p class="kicker">Welcome</p>
+        <h1 class="title">PIXEL ROULETTE</h1>
+        <p class="subtitle">A random image generator</p>
+      </header>
+
+      <!-- 2) IMAGE DISPLAY AREA -->
+      <section class="image-section" aria-label="Random image viewer">
+        <div class="image-frame">
+          <div class="loader" aria-hidden="true"></div>
+
+          <!--
+            The image will be set by JavaScript.
+            `alt` will also be updated so screen readers get useful info.
+          -->
+          <img
+            id="randomImage"
+            class="image is-loading"
+            alt="Random image will appear here"
+          />
+        </div>
+      </section>
+
+      <!-- 3) BUTTON AREA -->
+      <section class="controls" aria-label="Controls">
+        <button id="newImageButton" class="button button-primary" type="button">
+          NEW IMAGE
+        </button>
+      </section>
+
+      <!-- 4) NEWSLETTER SECTION -->
+      <section class="newsletter" aria-label="Newsletter signup">
+        <h2 class="section-title">Get weekly randomness</h2>
+        <p class="section-text">
+          Join my newsletter for interesting images and internet discoveries.
+        </p>
+
+        <!-- Placeholder form (no backend). -->
+        <form id="newsletterForm" class="form">
+          <label class="sr-only" for="email">Email address</label>
+          <input
+            id="email"
+            class="input"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <button class="button button-outline" type="submit">SUBMIT</button>
+        </form>
+
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 5) FOOTER -->
+      <footer class="footer">
+        <p>Built as a fun first project.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

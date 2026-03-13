@@ -1,0 +1,264 @@
+/* -------------------------------------------------------
+  PIXEL ROULETTE — minimal beginner-friendly styles
+  Palette:
+  - Background: white
+  - Text: black
+  - Accent: violent red (#ff2b2b)
+-------------------------------------------------------- */
+
+:root {
+  --bg: #ffffff;
+  --text: #0b0b0b;
+  --muted: rgba(11, 11, 11, 0.65);
+  --border: rgba(11, 11, 11, 0.14);
+  --accent: #ff2b2b;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --radius: 18px;
+  --max: 980px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Switzer", sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 56px);
+  display: grid;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.header {
+  padding-top: clamp(4px, 1vw, 16px);
+}
+
+.kicker {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-family: "Khand", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: clamp(46px, 7vw, 84px);
+  line-height: 0.95;
+}
+
+.subtitle {
+  margin: 10px 0 0 0;
+  color: var(--muted);
+  font-size: clamp(16px, 2.3vw, 18px);
+}
+
+.image-section {
+  display: grid;
+  place-items: center;
+}
+
+.image-frame {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+/* Responsive image area with a stable height (prevents layout jump) */
+.image-frame::before {
+  content: "";
+  display: block;
+  /* 4:3 ratio */
+  padding-top: 75%;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the frame while keeping aspect ratio */
+  display: block;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.image.is-loading {
+  opacity: 0.2;
+}
+
+.loader {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(11, 11, 11, 0.18);
+  border-top-color: var(--accent);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 160ms ease, transform 160ms ease;
+  animation: spin 900ms linear infinite;
+  pointer-events: none;
+}
+
+.image-frame.is-loading .loader {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.controls {
+  display: grid;
+  place-items: center;
+}
+
+.button {
+  font-family: "Khand", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 14px 22px;
+  border: 1px solid var(--text);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, color 160ms ease,
+    border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: #000;
+  border-color: #000;
+}
+
+.button-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.newsletter {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(14px, 3vw, 26px);
+  display: grid;
+  gap: 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: "Khand", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: clamp(28px, 4.2vw, 38px);
+}
+
+.section-text {
+  margin: 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.form {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  font: inherit;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 43, 43, 0.2);
+}
+
+.form-message {
+  margin: 0;
+  min-height: 1.25em; /* keeps space even when empty */
+  color: var(--muted);
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile: stack the newsletter form nicely */
+@media (max-width: 520px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
